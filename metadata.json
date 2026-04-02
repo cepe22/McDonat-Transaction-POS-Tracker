@@ -1,0 +1,5 @@
+{
+  "name": "McDonat POS - Customer Database & Promo Tagging",
+  "description": "Internal branch operations app for McDonat to manage customer data, transactions, and promo tagging with role-based access.",
+  "requestFramePermissions": []
+}
