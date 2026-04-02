@@ -37,12 +37,12 @@ async function startServer() {
   ];
 
   let users = [
-    { id: 'u1', name: 'Admin User', email: 'admin@mcdonat.com', password: 'password123', role: 'admin', branchId: null, active: true },
-    { id: 'u2', name: 'Cashier Sukamenak', email: 'sukamenak@mcdonat.com', password: 'password123', role: 'cashier', branchId: 'b1', active: true },
-    { id: 'u3', name: 'Cashier BTC', email: 'btc@mcdonat.com', password: 'password123', role: 'cashier', branchId: 'b2', active: true },
-    { id: 'u4', name: 'Cashier Gerlong', email: 'gerlong@mcdonat.com', password: 'password123', role: 'cashier', branchId: 'b3', active: true },
-    { id: 'u5', name: 'Cashier Mekarwangi', email: 'mekarwangi@mcdonat.com', password: 'password123', role: 'cashier', branchId: 'b4', active: true },
-    { id: 'u6', name: 'Cashier Cimahi', email: 'cimahi@mcdonat.com', password: 'password123', role: 'cashier', branchId: 'b5', active: true },
+    { id: 'u1', name: 'Admin User', username: 'admin', password: 'password123', role: 'admin', branchId: null, active: true },
+    { id: 'u2', name: 'Cashier Sukamenak', username: 'sukamenak', password: 'password123', role: 'cashier', branchId: 'b1', active: true },
+    { id: 'u3', name: 'Cashier BTC', username: 'btc', password: 'password123', role: 'cashier', branchId: 'b2', active: true },
+    { id: 'u4', name: 'Cashier Gerlong', username: 'gerlong', password: 'password123', role: 'cashier', branchId: 'b3', active: true },
+    { id: 'u5', name: 'Cashier Mekarwangi', username: 'mekarwangi', password: 'password123', role: 'cashier', branchId: 'b4', active: true },
+    { id: 'u6', name: 'Cashier Cimahi', username: 'cimahi', password: 'password123', role: 'cashier', branchId: 'b5', active: true },
   ];
 
   const rawCustomerData = `,6285156569571
@@ -782,8 +782,8 @@ zull,6281269162183`;
 
   // Auth
   app.post('/api/login', (req, res) => {
-    const { email, password } = req.body;
-    const user = users.find(u => u.email === email && u.password === password);
+    const { username, password } = req.body;
+    const user = users.find(u => u.username === username && u.password === password);
     if (user) {
       const { password: _, ...userWithoutPassword } = user;
       res.json(userWithoutPassword);

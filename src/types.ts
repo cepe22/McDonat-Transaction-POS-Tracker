@@ -1,7 +1,7 @@
 export interface User {
   id: string;
   name: string;
-  email: string;
+  username: string;
   role: 'admin' | 'cashier';
   branchId: string | null;
   active: boolean;

@@ -5,7 +5,7 @@ import {
   Settings, 
   Shield, 
   Store, 
-  Mail, 
+  User as UserIcon, 
   Edit2, 
   CheckCircle2, 
   XCircle,
@@ -98,8 +98,8 @@ export default function Users() {
               <h3 className="text-lg font-bold text-gray-900">{u.name}</h3>
               <div className="space-y-2 mt-4">
                 <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <Mail className="w-4 h-4" />
-                  {u.email}
+                  <UserIcon className="w-4 h-4" />
+                  {u.username}
                 </div>
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <Shield className="w-4 h-4" />
@@ -161,8 +161,8 @@ export default function Users() {
                   <input name="name" required className="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none focus:ring-red-500" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-                  <input name="email" type="email" required className="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none focus:ring-red-500" />
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                  <input name="username" required className="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none focus:ring-red-500" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
